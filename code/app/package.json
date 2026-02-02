@@ -5,7 +5,11 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "dev": "node index.js"
+    "dev": "node index.js",
+    "fast": "node index.js --fast",
+    "slow": "node index.js --slow",
+    "timestamp": "node index.js --timestamp",
+    "minimal": "node index.js --no-colors"
   },
   "keywords": ["duck", "printer", "console"],
   "author": "Kevin Gasik",
