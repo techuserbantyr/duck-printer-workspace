@@ -18,20 +18,39 @@ npm install
 
 ## Usage
 
-Start the DUCK printer:
+Start the DUCK printer with default settings (100ms interval):
 ```bash
 npm start
 ```
 
-Or run directly:
+### Command Line Options
+
+- `--fast` - Print every 50ms (faster mode)
+- `--slow` - Print every 200ms (slower mode)
+- `--timestamp` - Include ISO timestamps
+- `--no-colors` - Disable ANSI colors
+
+### NPM Scripts
+
 ```bash
-node index.js
+npm run start      # Normal speed (100ms)
+npm run fast       # Fast mode (50ms)
+npm run slow       # Slow mode (200ms)
+npm run timestamp  # With timestamps
+npm run minimal    # No colors
 ```
 
-## Output Example
+Or run directly with options:
+```bash
+node index.js --fast --timestamp
+```
 
+## Output Examples
+
+### Default Mode
 ```
 🦆 Starting DUCK printer app...
+Interval: 100ms
 Press Ctrl+C to stop
 ---
 [0001] DUCK
@@ -40,7 +59,26 @@ Press Ctrl+C to stop
 ...
 ```
 
-Press `Ctrl+C` to stop the application gracefully.
+### Fast Mode with Timestamps
+```
+🦆 Starting DUCK printer app...
+Interval: 50ms (fast mode)
+Press Ctrl+C to stop
+---
+[2026-02-01T20:47:00.123Z] [0001] DUCK
+[2026-02-01T20:47:00.173Z] [0002] DUCK
+...
+```
+
+### Shutdown Stats
+When you press `Ctrl+C`, you'll see:
+```
+---
+🦆 DUCK printer stopped!
+Total ducks: 127
+Runtime: 12.75 seconds
+Average: 10.0 ducks/second
+```
 
 ## Development
 
